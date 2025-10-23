@@ -9,10 +9,13 @@ import {
   deleteDoc,
   doc,
   updateDoc,
+  where,
+  getDocs,
+  startAfter,
 } from "firebase/firestore";
 
 export const useFirestore = () => {
-  const { $db } = useNuxtApp();
+  const { $db, $auth } = useNuxtApp();
 
   // Save mood analysis result to Firestore
   const saveMoodAnalysis = async (data) => {
@@ -24,8 +27,16 @@ export const useFirestore = () => {
         );
       }
 
+      // Get current user
+      const currentUser = $auth.currentUser;
+      if (!currentUser) {
+        throw new Error("User belum login");
+      }
+
       // Prepare data for Firestore
       const firestoreData = {
+        userId: currentUser.uid,
+        userEmail: currentUser.email,
         text: data.text.trim(),
         mood: data.mood,
         confidence: Number(data.confidence),
@@ -63,8 +74,19 @@ export const useFirestore = () => {
   // Get mood history from Firestore with real-time updates
   const getMoodHistory = () => {
     return new Promise((resolve, reject) => {
+      // Get current user
+      const currentUser = $auth.currentUser;
+      if (!currentUser) {
+        reject({
+          error: "User belum login",
+          message: "Silakan login terlebih dahulu",
+        });
+        return;
+      }
+
       const q = query(
         collection($db, "mood_history"),
+        where("userId", "==", currentUser.uid),
         orderBy("timestamp", "desc"),
         limit(50)
       );

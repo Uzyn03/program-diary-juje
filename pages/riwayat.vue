@@ -133,6 +133,10 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 
+definePageMeta({
+  middleware: 'auth'
+})
+
 // SEO
 useHead({
   title: 'Riwayat Mood - Mood Diary',

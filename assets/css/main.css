@@ -29,6 +29,9 @@
   
   .mood-marah {
     @apply bg-red-500 text-gray-800;
-    
+  }
+
+  .mood-stress {
+    @apply bg-yellow-300 text-gray-800;
   }
 }

@@ -241,6 +241,10 @@ import { useNaiveBayes } from '~/composables/useNaiveBayes'
 import { useFirestore } from '~/composables/useFirestore'
 import CalculationDetails from '~/components/CalculationDetails.vue'
 
+definePageMeta({
+  middleware: 'auth'
+})
+
 // SEO
 useHead({
   title: 'Enhanced Mood Diary - Analisis Mood dengan AI',
